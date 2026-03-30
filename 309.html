@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo dos Algoritmos – 3º Ano</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul:   #2563eb;
+  --azul-c: #60a5fa;
+  --verde:  #16a34a;
+  --verde-c:#4ade80;
+  --laranja:#f97316;
+  --amarelo:#fbbf24;
+  --verm:   #ef4444;
+  --roxo:   #7c3aed;
+  --bg:     #f0f4ff;
+  --card:   #ffffff;
+  --txt:    #1e1b4b;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  min-height:100vh;
+  color:var(--txt);
+  background-image:
+    radial-gradient(circle at 10% 15%,#fde68a55 0%,transparent 38%),
+    radial-gradient(circle at 90% 80%,#bfdbfe55 0%,transparent 38%),
+    radial-gradient(circle at 55% 50%,#fce7f355 0%,transparent 55%);
+}
+
+/* ===== HEADER ===== */
+header{
+  background:linear-gradient(135deg,#1d4ed8 0%,#7c3aed 100%);
+  color:#fff;
+  text-align:center;
+  padding:22px 16px 18px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 4px 24px rgba(37,99,235,.35);
+}
+header::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 2px,transparent 2px,transparent 14px);
+}
+header h1{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(1.7rem,5vw,2.6rem);
+  letter-spacing:1px;position:relative;
+  text-shadow:3px 3px 0 rgba(0,0,0,.25);
+}
+header p{font-size:.95rem;opacity:.88;margin-top:5px;position:relative;font-weight:700;}
+.prog-wrap{
+  max-width:400px;margin:12px auto 0;
+  background:rgba(255,255,255,.18);
+  border-radius:999px;height:12px;overflow:hidden;
+}
+.prog-bar{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#4ade80,#22c55e);
+  transition:width .6s cubic-bezier(.4,0,.2,1);
+  width:0%;
+}
+.prog-label{font-size:.82rem;font-weight:700;opacity:.9;margin-top:5px;position:relative;}
+
+/* ===== MAIN ===== */
+main{max-width:740px;margin:0 auto;padding:28px 16px 70px;}
+.screen{animation:fadeUp .4s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== INTRO CARD ===== */
+.intro-card{
+  background:var(--card);border-radius:22px;padding:30px 28px;
+  margin-bottom:26px;box-shadow:0 6px 28px rgba(0,0,0,.09);
+  border:3px solid #e0e7ff;position:relative;
+}
+.intro-card .deco{position:absolute;top:-20px;right:22px;font-size:2.8rem;}
+.intro-card h2{font-family:'Fredoka One',cursive;font-size:1.55rem;color:var(--azul);margin-bottom:10px;}
+.intro-card p{font-size:1.05rem;line-height:1.75;color:#374151;}
+.highlight{
+  background:linear-gradient(135deg,#fef3c7,#fde68a);
+  border-left:4px solid var(--amarelo);border-radius:10px;
+  padding:12px 16px;margin-top:14px;
+  font-weight:700;font-size:1rem;color:#92400e;
+}
+
+/* ===== ACTIVITY CARD ===== */
+.act-card{
+  background:var(--card);border-radius:22px;padding:30px 28px;
+  box-shadow:0 6px 28px rgba(0,0,0,.09);border:3px solid #a78bfa;
+}
+.act-card.laranja{border-color:#fb923c;}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,#7c3aed,#a78bfa);
+  color:#fff;font-family:'Fredoka One',cursive;font-size:1rem;
+  padding:6px 18px;border-radius:999px;margin-bottom:14px;
+  box-shadow:0 2px 10px rgba(124,58,237,.3);
+}
+.badge.lar{
+  background:linear-gradient(135deg,#f97316,#fb923c);
+  box-shadow:0 2px 10px rgba(249,115,22,.3);
+}
+.act-card h3{font-size:1.13rem;font-weight:800;color:var(--txt);margin-bottom:18px;line-height:1.55;}
+.tip{
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);
+  border:2px solid var(--azul-c);border-radius:12px;
+  padding:11px 15px;margin-bottom:16px;
+  font-size:.93rem;color:#1e40af;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+
+/* ===== STEP SLOTS (Ativ 6) ===== */
+.steps-list{display:flex;flex-direction:column;gap:10px;margin-bottom:4px;}
+.step-row{
+  display:flex;align-items:center;gap:12px;
+  background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;
+  padding:10px 14px;transition:background .25s,border-color .25s;
+}
+.step-row.ok {background:#dcfce7;border:2px solid var(--verde);}
+.step-row.err{background:#fee2e2;border:2px solid var(--verm);}
+.step-row .ic{font-size:1.45rem;}
+.step-row .tx{flex:1;font-size:1rem;font-weight:700;color:#374151;}
+.num-in{
+  width:52px;height:42px;border:2px solid #c4b5fd;border-radius:10px;
+  text-align:center;font-family:'Fredoka One',cursive;font-size:1.25rem;
+  color:var(--roxo);outline:none;background:#fff;
+  transition:border-color .2s,box-shadow .2s;
+}
+.num-in:focus{border-color:var(--roxo);box-shadow:0 0 0 3px #a78bfa33;}
+.num-in:disabled{background:#f1f5f9;opacity:.6;}
+
+/* ===== ORDER LIST (Ativ 7) ===== */
+.order-list{display:flex;flex-direction:column;gap:10px;margin-bottom:4px;}
+.ord-item{
+  display:flex;align-items:center;gap:12px;
+  background:#fff;border:2px solid #e2e8f0;border-radius:14px;
+  padding:12px 16px;cursor:grab;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+  font-weight:700;font-size:1rem;color:#374151;
+  transition:transform .15s,box-shadow .15s,background .2s,border-color .2s;
+  user-select:none;
+}
+.ord-item:active{cursor:grabbing;}
+.ord-item.dragging{opacity:.35;}
+.ord-item.over{transform:scale(1.02);background:#eff6ff;border-color:var(--azul-c);}
+.ord-item.ok {background:#dcfce7;border-color:var(--verde);}
+.ord-item.err{background:#fee2e2;border-color:var(--verm);}
+.ord-item .hd{font-size:1.25rem;color:#94a3b8;}
+.ord-item .em{font-size:1.5rem;}
+.ord-num{font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--laranja);min-width:28px;text-align:center;}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 28px;border:none;border-radius:999px;
+  font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;
+  cursor:pointer;transition:transform .15s,box-shadow .15s;
+  box-shadow:0 4px 14px rgba(0,0,0,.16);
+}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.22);}
+.btn:active:not(:disabled){transform:translateY(0);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn-verde{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;}
+.btn-azul {background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;}
+.btn-cinza{background:linear-gradient(135deg,#64748b,#475569);color:#fff;}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;}
+
+/* ===== FEEDBACK ===== */
+.fb{
+  margin-top:14px;padding:14px 18px;border-radius:14px;
+  font-size:1rem;font-weight:700;display:none;animation:fadeUp .3s ease;
+}
+.fb.show{display:flex;align-items:center;gap:10px;}
+.fb.ok  {background:#dcfce7;color:#166534;border:2px solid var(--verde-c);}
+.fb.er  {background:#fee2e2;color:#991b1b;border:2px solid #fca5a5;}
+.fb.warn{background:#fef9c3;color:#713f12;border:2px solid #fde047;}
+
+/* ===== NOTA INLINE ===== */
+.nota-wrap{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(135deg,#1d4ed8,#7c3aed);
+  border-radius:20px;padding:18px 24px;margin-top:16px;
+  color:#fff;box-shadow:0 6px 24px rgba(37,99,235,.35);
+}
+.nota-wrap .nl{font-size:1rem;font-weight:700;opacity:.9;}
+.nota-wrap .ns{font-size:.82rem;opacity:.78;font-weight:600;}
+.nota-num{font-family:'Fredoka One',cursive;font-size:3rem;line-height:1;}
+
+/* ===== NEXT BANNER ===== */
+.next-banner{
+  background:linear-gradient(135deg,#4ade80,#16a34a);
+  border-radius:16px;padding:16px 20px;margin-top:14px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  font-weight:800;font-size:1rem;color:#fff;
+  box-shadow:0 4px 14px rgba(22,163,74,.3);animation:fadeUp .4s ease;
+}
+.next-banner .arrow{font-size:1.5rem;}
+
+/* ===== RESULT SCREEN ===== */
+.result-card{
+  background:var(--card);border-radius:22px;
+  padding:36px 28px;text-align:center;
+  box-shadow:0 8px 36px rgba(0,0,0,.12);border:3px solid #a78bfa;
+}
+.big-emoji{font-size:4rem;margin-bottom:12px;display:block;animation:wiggle 1.2s infinite;}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.result-card h2{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--azul);margin-bottom:10px;}
+.result-card>p{font-size:1.05rem;color:#374151;line-height:1.7;margin-bottom:20px;}
+.notas-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;}
+.nota-box{border-radius:16px;padding:14px 10px;background:#f8fafc;border:2px solid #e2e8f0;}
+.nota-box .nb-label{font-size:.85rem;font-weight:700;color:#64748b;margin-bottom:4px;}
+.nota-box .nb-val{font-family:'Fredoka One',cursive;font-size:2rem;}
+.nota-box .nb-st{font-size:.8rem;font-weight:700;margin-top:4px;color:#64748b;}
+.nota-final-box{
+  border-radius:18px;padding:20px;
+  background:linear-gradient(135deg,#1d4ed8,#7c3aed);
+  color:#fff;margin:6px 0 20px;
+}
+.nota-final-box .nf-label{font-size:1rem;font-weight:700;opacity:.88;}
+.nota-final-box .nf-val{font-family:'Fredoka One',cursive;font-size:3.2rem;line-height:1.1;}
+.nota-final-box .nf-msg{font-size:.92rem;opacity:.88;font-weight:700;margin-top:4px;}
+.review-box{
+  background:#f0fdf4;border:2px solid #86efac;border-radius:14px;
+  padding:14px 16px;margin-bottom:20px;
+  font-size:.95rem;color:#166534;font-weight:700;text-align:left;
+}
+.nota-a{color:#16a34a!important;}
+.nota-b{color:#f97316!important;}
+.nota-c{color:#ef4444!important;}
+
+@media(max-width:500px){
+  .act-card,.result-card{padding:20px 14px;}
+  .notas-grid{grid-template-columns:1fr;}
+  .next-banner{flex-direction:column;align-items:flex-start;}
+}
+/* ═══ Rodapé ═══ */
+footer{
+  margin-top:36px;padding:18px 20px;
+  background:linear-gradient(135deg,#ff00ff, #084d6e);
+  border-radius:18px;text-align:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🤖 Jogo dos Algoritmos</h1>
+  <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
+  <div class="prog-label" id="progLabel">Atividade 1 de 2</div>
+</header>
+
+<main id="main"></main>
+
+<!-- ═══ Rodapé ═══ -->
+<footer>
+  <div class="f-title">📚 Material Pedagógico</div>
+  <div class="f-copy">Profª Adriana Bett Terebinto © 2026</div>
+ </footer>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const act6Steps = [
+ {ic:'🚰', tx:'Enxaguar a boca com água.',          ans:5},
+ {ic:'🪥', tx:'Pegar a escova de dentes.',         ans:1},
+ {ic:'💧', tx:'Molhar a escova com água.',          ans:3},
+ {ic:'🧴', tx:'Colocar pasta de dente na escova.', ans:2},
+  {ic:'😁', tx:'Escovar os dentes por 2 minutos.',  ans:4},
+  
+];
+const act7Steps = [
+  {ic:'🍊', tx:'Pegar as laranjas.',          ans:1},
+  {ic:'🔪', tx:'Cortar as laranjas ao meio.', ans:2},
+  {ic:'🫗', tx:'Espremer as laranjas.',       ans:3},
+  {ic:'🥤', tx:'Colocar o suco no copo.',    ans:4},
+  {ic:'😋', tx:'Beber o suco.',              ans:5},
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let nota6 = null;
+let nota7 = null;
+let act7Order = [];
+let dragSrc = null;
+
+// ============================================================
+// UTILS
+// ============================================================
+const $ = id => document.getElementById(id);
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function setProgress(step){
+  const map={1:'50%',2:'100%',3:'100%'};
+  const labels={1:'Atividade 1 de 2',2:'Atividade 2 de 2',3:'Concluído! 🎉'};
+  $('progBar').style.width = map[step]||'50%';
+  $('progLabel').textContent = labels[step]||'';
+}
+
+function notaColor(n){
+  if(n>=7) return 'nota-a';
+  if(n>=5) return 'nota-b';
+  return 'nota-c';
+}
+function notaEmoji(n){
+  if(n===10) return '🏆';
+  if(n>=8)   return '🌟';
+  if(n>=6)   return '😊';
+  if(n>=5)   return '😐';
+  return '😢';
+}
+function notaMsg(n){
+  if(n===10) return 'Nota 10! Você é um(a) expert em algoritmos! Incrível! 🚀';
+  if(n>=8)   return 'Excelente trabalho! Você entendeu muito bem os algoritmos!';
+  if(n>=6)   return 'Muito bem! Você está no caminho certo!';
+  if(n>=5)   return 'Bom esforço! Pratique mais para melhorar!';
+  return 'Revise o conteúdo e tente novamente!';
+}
+function statusTxt(n){
+  if(n>=7) return {txt:'Excelente ✨', cls:'nota-a'};
+  if(n>=5) return {txt:'Aprovado ✅',  cls:'nota-b'};
+  return {txt:'Recuperação ⚠️',        cls:'nota-c'};
+}
+
+function showFb(id,type,html){
+  const el=$(id);
+  el.className=`fb ${type} show`;
+  el.innerHTML=html;
+}
+function hideFb(id){
+  const el=$(id);
+  if(el){el.className='fb';el.innerHTML='';}
+}
+
+// ============================================================
+// SCREEN 1 — INTRO + ATIVIDADE
+// ============================================================
+function renderIntro(){
+  setProgress(1);
+  $('main').innerHTML=`
+  <div class="screen">
+    <div class="intro-card">
+      <span class="deco">🍰</span>
+      <h2>🧠 O que é um Algoritmo?</h2>
+      <p>Um <strong>algoritmo</strong> é uma sequência de passos <strong>ordenados</strong> para realizar uma tarefa ou resolver um problema.</p>
+     
+    </div>
+
+    <div class="act-card" id="actCard6">
+      <div class="badge">✏️ Escovando os dentes</div>
+      <h3>Escreva o algoritmo para <strong>escovar os dentes</strong>!<br>Numere cada passo na ordem correta:</h3>
+      <div class="tip">💡 <span>Digite o número correspondente na caixinha ao lado.</span></div>
+      <div class="steps-list" id="stepsList"></div>
+      <div class="fb" id="fb6"></div>
+      <div class="btn-row" id="btnRow6">
+        <button class="btn btn-verde" id="btnCheck6" onclick="checkAct6()">✅ Verificar</button>
+        <button class="btn btn-cinza" id="btnReset6" onclick="resetAct6()">🔄 Recomeçar</button>
+      </div>
+    </div>
+  </div>`;
+  buildAct6();
+}
+
+function buildAct6(){
+  const list=$('stepsList');
+  list.innerHTML='';
+  act6Steps.forEach((s,i)=>{
+    const row=document.createElement('div');
+    row.className='step-row';
+    row.id='sr'+i;
+    row.innerHTML=`
+      <input type="number" class="num-in" min="1" max="5" placeholder="?" id="in${i}">
+      <span class="ic">${s.ic}</span>
+      <span class="tx">${s.tx}</span>
+    `;
+    list.appendChild(row);
+  });
+  hideFb('fb6');
+}
+
+function checkAct6(){
+  const values=[];
+  let allFilled=true;
+  act6Steps.forEach((_,i)=>{
+    const v=parseInt($('in'+i).value);
+    if(!v||isNaN(v)) allFilled=false;
+    else values.push(v);
+  });
+
+  if(!allFilled){
+    showFb('fb6','warn','⚠️ Preencha todos os campos com números de 1 a 5!');
+    return;
+  }
+  const unique=new Set(values);
+  if(unique.size!==values.length){
+    showFb('fb6','warn','⚠️ Cada número deve aparecer apenas uma vez!');
+    return;
+  }
+
+  let acertos=0;
+  act6Steps.forEach((s,i)=>{
+    const v=parseInt($('in'+i).value);
+    const row=$('sr'+i);
+    if(v===s.ans){row.className='step-row ok';acertos++;}
+    else row.className='step-row err';
+  });
+
+  nota6=Math.round((acertos/act6Steps.length)*10);
+
+  showFb('fb6','ok',
+    `${acertos===act6Steps.length?'🎉 Perfeito! Todos os passos corretos!':'📋 Resultado apurado!'} — Acertos: ${acertos}/${act6Steps.length}`
+  );
+
+  // lock inputs and buttons
+  document.querySelectorAll('.num-in').forEach(el=>el.disabled=true);
+  $('btnCheck6').disabled=true;
+  $('btnReset6').disabled=true;
+
+  // append nota + next button
+  setTimeout(()=>{
+    const card=$('actCard6');
+
+    const notaDiv=document.createElement('div');
+    notaDiv.className='nota-wrap';
+    notaDiv.innerHTML=`
+      <div style="text-align:left">
+        <div class="nl">Sua nota na Atividade</div>
+        <div class="ns">Escovar os dentes</div>
+      </div>
+      <div style="text-align:right">
+        <div class="nota-num">${nota6}<span style="font-size:1.3rem">/10</span></div>
+      </div>
+    `;
+    card.appendChild(notaDiv);
+
+    const banner=document.createElement('div');
+    banner.className='next-banner';
+    banner.innerHTML=`
+      <span class="arrow">➡️</span>
+      <span style="flex:1">Atividade concluída! Avance para a próxima Atividade.</span>
+      <button class="btn btn-azul" onclick="renderAct7()">Próxima atividade →</button>
+    `;
+    card.appendChild(banner);
+
+    banner.scrollIntoView({behavior:'smooth',block:'center'});
+  },350);
+}
+
+function resetAct6(){buildAct6();}
+
+// ============================================================
+// SCREEN 2 — ATIVIDADE
+// ============================================================
+function renderAct7(){
+  setProgress(2);
+  act7Order=shuffle(act7Steps.map((_,i)=>i));
+  $('main').innerHTML=`
+  <div class="screen">
+    <div class="act-card laranja" id="actCard7">
+      <div class="badge lar">🍊 Preparando um suco de laranja </div>
+      <h3>Leia os passos abaixo e arraste-os para colocá-los na <strong>ordem correta</strong> para fazer suco de laranja:</h3>
+      <div class="tip">💡 <span>Arraste os cartões para cima ou para baixo até organizar a sequência certa!</span></div>
+      <div class="order-list" id="orderList"></div>
+      <div class="fb" id="fb7"></div>
+      <div class="btn-row" id="btnRow7">
+        <button class="btn btn-verde" id="btnCheck7" onclick="checkAct7()">✅ Verificar</button>
+        <button class="btn btn-cinza" id="btnReset7" onclick="resetAct7()">🔄 Embaralhar</button>
+      </div>
+    </div>
+  </div>`;
+  renderOrderList();
+}
+
+function renderOrderList(){
+  const list=$('orderList');
+  list.innerHTML='';
+  act7Order.forEach((si,pos)=>{
+    const s=act7Steps[si];
+    const item=document.createElement('div');
+    item.className='ord-item';
+    item.draggable=true;
+    item.dataset.pos=pos;
+    item.innerHTML=`
+      <span class="hd">⠿</span>
+      <span class="ord-num">${pos+1}.</span>
+      <span class="em">${s.ic}</span>
+      <span style="flex:1">${s.tx}</span>
+    `;
+    item.addEventListener('dragstart',e=>{
+      dragSrc=parseInt(e.currentTarget.dataset.pos);
+      setTimeout(()=>e.currentTarget.classList.add('dragging'),0);
+      e.dataTransfer.effectAllowed='move';
+    });
+    item.addEventListener('dragend',()=>{
+      document.querySelectorAll('.ord-item').forEach(el=>el.classList.remove('dragging','over'));
+    });
+    item.addEventListener('dragover',e=>{
+      e.preventDefault();
+      document.querySelectorAll('.ord-item').forEach(el=>el.classList.remove('over'));
+      item.classList.add('over');
+    });
+    item.addEventListener('dragleave',()=>item.classList.remove('over'));
+    item.addEventListener('drop',e=>{
+      e.preventDefault();
+      const tgt=parseInt(item.dataset.pos);
+      if(dragSrc===null||dragSrc===tgt) return;
+      [act7Order[dragSrc],act7Order[tgt]]=[act7Order[tgt],act7Order[dragSrc]];
+      hideFb('fb7');
+      renderOrderList();
+    });
+    list.appendChild(item);
+  });
+}
+
+function checkAct7(){
+  let acertos=0;
+  const items=document.querySelectorAll('.ord-item');
+  items.forEach((item,pos)=>{
+    const si=act7Order[pos];
+    const s=act7Steps[si];
+    if(s.ans===pos+1){item.className='ord-item ok';acertos++;}
+    else item.className='ord-item err';
+  });
+
+  nota7=Math.round((acertos/act7Steps.length)*10);
+
+  showFb('fb7','ok',
+    `${acertos===act7Steps.length?'🎉 Perfeito! Sequência correta!':'📋 Resultado apurado!'} — Acertos: ${acertos}/${act7Steps.length}`
+  );
+
+  // lock
+  document.querySelectorAll('.ord-item').forEach(el=>el.draggable=false);
+  $('btnCheck7').disabled=true;
+  $('btnReset7').disabled=true;
+
+  setTimeout(()=>{
+    const card=$('actCard7');
+
+    const notaDiv=document.createElement('div');
+    notaDiv.className='nota-wrap';
+    notaDiv.innerHTML=`
+      <div style="text-align:left">
+        <div class="nl">Sua nota na Atividade</div>
+        <div class="ns">Suco de laranja</div>
+      </div>
+      <div style="text-align:right">
+        <div class="nota-num">${nota7}<span style="font-size:1.3rem">/10</span></div>
+      </div>
+    `;
+    card.appendChild(notaDiv);
+
+    const banner=document.createElement('div');
+    banner.className='next-banner';
+    banner.innerHTML=`
+      <span class="arrow">🏁</span>
+      <span style="flex:1">Atividades concluídas! Veja seu resultado final.</span>
+      <button class="btn btn-azul" onclick="renderResult()">Ver resultado →</button>
+    `;
+    card.appendChild(banner);
+
+    banner.scrollIntoView({behavior:'smooth',block:'center'});
+  },350);
+}
+
+function resetAct7(){
+  act7Order=shuffle(act7Steps.map((_,i)=>i));
+  hideFb('fb7');
+  renderOrderList();
+}
+
+// ============================================================
+// SCREEN 3 — RESULTADO FINAL
+// ============================================================
+function renderResult(){
+  setProgress(3);
+  const media=parseFloat(((nota6+nota7)/2).toFixed(1));
+  const s6=statusTxt(nota6), s7=statusTxt(nota7);
+  const aprovado=media>=5;
+
+  $('main').innerHTML=`
+  <div class="screen">
+    <div class="result-card">
+      <span class="big-emoji">${notaEmoji(media)}</span>
+      <h2>Resultado Final</h2>
+      <p>${notaMsg(media)}</p>
+
+      <div class="notas-grid">
+        <div class="nota-box">
+          <div class="nb-label">✏️ Atividade <br>Escovar os dentes</div>
+          <div class="nb-val ${s6.cls}">${nota6}<span style="font-size:1rem">/10</span></div>
+          <div class="nb-st">${s6.txt}</div>
+        </div>
+        <div class="nota-box">
+          <div class="nb-label">🍊 Atividade <br>Suco de laranja</div>
+          <div class="nb-val ${s7.cls}">${nota7}<span style="font-size:1rem">/10</span></div>
+          <div class="nb-st">${s7.txt}</div>
+        </div>
+      </div>
+
+      <div class="nota-final-box">
+        <div class="nf-label">📊 Média Final</div>
+        <div class="nf-val">${media}<span style="font-size:1.4rem">/10</span></div>
+        <div class="nf-msg">${aprovado ? '✅ Aprovado(a)! Parabéns pelo esforço!' : '⚠️ Abaixo da média. Continue estudando!'}</div>
+      </div>
+
+      <div class="review-box">
+        🧠 <strong>Lembre-se:</strong> Um algoritmo é uma sequência de passos ordenados. Assim como escovar os dentes ou fazer suco de laranja — tudo precisa seguir a ordem certa para funcionar!
+      </div>
+
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-azul" onclick="reiniciar()">🔄 Tentar Novamente</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function reiniciar(){
+  nota6=null;nota7=null;act7Order=[];dragSrc=null;
+  renderIntro();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderIntro();
+</script>
+</body>
+</html>
